@@ -93,7 +93,9 @@ border-radius:16px;padding:18px;text-align:center;margin-bottom:12px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:99px;margin-right:6px}
 footer{text-align:center;font-size:11.5px;color:var(--muted);padding:10px 14px;
 background:#080e1a;border-top:1px solid var(--line)}
-@media(max-width:560px){h1{font-size:19px}.scr{padding:13px}.name{font-size:15px}}
+@media(max-width:560px){h1{font-size:19px}.scr{padding:13px}.name{font-size:15px}
+ .envtag{top:auto;bottom:7px;left:7px;transform:none;font-size:10.5px;padding:3px 9px;max-width:56%}
+ .ask{font-size:14px}.opt{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -138,7 +140,7 @@ background:#080e1a;border-top:1px solid var(--line)}
 <section id="s2" class="scr">
   <div class="hud">
     <span id="hDriver">Người lái</span>
-    <span id="hProg">Tình huống 1/5</span>
+    <span id="hProg">Tình huống 1/8</span>
     <span>Điểm an toàn: <b id="hScore">0</b></span>
   </div>
   <div class="tw"><div id="tf" class="tf"></div></div>
@@ -206,9 +208,9 @@ var SC=[
  sky:"day", hazard:"gate", speed:0, mirL:"moto", mirR:"kids",
  ask:"Em vừa đón em ruột năm tuổi ở cổng trường mầm non để chở về. Bạn em gọi với sang, giục đi nhanh kẻo muộn. Trước khi lăn bánh, em làm gì?",
  opts:[
-  {t:"Đội mũ bảo hiểm đạt chuẩn cho cả hai anh em, cài quai vừa khít hai ngón tay, nhắc em ngồi ôm chắc, rồi nhìn gương trái mới từ từ nhập làn.",ok:1},
-  {t:"Mình đội mũ bảo hiểm là đủ, em nhỏ đội mũ vải cho nhẹ đầu, rồi quay đầu xe ngay trước cổng trường cho nhanh.",ok:0},
-  {t:"Đội mũ cho cả hai nhưng để quai lỏng cho em đỡ vướng cổ, rồi vặn ga lách qua chỗ đông người.",ok:0}
+  {t:"Đội mũ đạt chuẩn cho cả hai anh em, cài quai vừa khít hai ngón tay, rồi nhìn gương trái mới nhập làn.",ok:1},
+  {t:"Mình đội mũ là đủ, em nhỏ đội mũ vải cho nhẹ đầu, rồi quay đầu xe ngay trước cổng cho kịp giờ về nhà.",ok:0},
+  {t:"Đội mũ cho cả hai nhưng để quai lỏng cho em đỡ vướng cổ, rồi vặn ga lách nhanh qua chỗ đang đông người.",ok:0}
  ],
  why:"Quai mũ lỏng thì khi va chạm mũ văng ra trước cả khi đầu chạm đất, đội cũng như không. Quay đầu xe ngay trước cổng trường là cắt ngang dòng người đang đông nhất trong ngày.",
  law:"Luật Trật tự, an toàn giao thông đường bộ năm 2024: người lái và người ngồi trên xe đạp máy, xe máy điện, xe gắn máy phải đội mũ bảo hiểm đạt quy chuẩn và cài quai đúng cách."
@@ -219,9 +221,9 @@ var SC=[
  sky:"day", hazard:"truck", speed:24, mirL:"car", mirR:"kerb",
  ask:"Trước mặt là xe tải thùng dài đang bật xi-nhan rẽ phải vào đường nhánh. Bên sườn phải xe tải còn một khoảng trống hơn một mét sát lề. Em đi thế nào?",
  opts:[
-  {t:"Vặn ga lách nhanh vào khoảng trống bên phải xe tải để qua ngã ba trước khi xe tải kịp rẽ.",ok:0},
-  {t:"Giảm tốc, giữ khoảng cách phía sau đuôi xe tải ít nhất một thân xe, không lách sang phải, chờ xe tải rẽ hẳn rồi mới đi.",ok:1},
-  {t:"Bấm còi liên tục rồi bám sát bánh trước bên phải xe tải để tài xế biết mà nhường.",ok:0}
+  {t:"Vặn ga lách nhanh vào khoảng trống bên phải xe tải để qua ngã ba trước khi xe kịp rẽ hẳn vào đường nhánh.",ok:0},
+  {t:"Giảm tốc, giữ khoảng cách sau đuôi xe tải, không lách sang phải, chờ xe rẽ hẳn rồi mới đi.",ok:1},
+  {t:"Bấm còi liên tục rồi bám sát bánh trước bên phải xe tải để tài xế biết có mình mà nhường đường.",ok:0}
  ],
  why:"Xe tải dài rẽ phải thì bánh sau quét vào trong nhiều hơn bánh trước, cái khoảng trống em thấy chính là chỗ bánh sau sắp đi qua. Cả sườn phải xe tải là vùng tài xế không nhìn thấy trong gương.",
  law:"Điều 14 Luật Trật tự, an toàn giao thông đường bộ năm 2024: không vượt tại nơi đường giao nhau và không vượt bên phải xe đang có tín hiệu rẽ phải."
@@ -232,9 +234,9 @@ var SC=[
  sky:"fog", hazard:"curve", speed:28, mirL:"fog", mirR:"cliff",
  ask:"Đường đèo dốc xuống, sương mù che khuất khúc cua phía trước, xe đang trôi nhanh dần lên hai mươi tám cây số một giờ. Em xử lý ra sao?",
  opts:[
-  {t:"Nhả hết ga, rà đều cả phanh sau và phanh trước cho chậm lại trước khi vào cua, bật đèn, đi sát bên phải và bấm còi báo hiệu.",ok:1},
-  {t:"Giữ nguyên tốc độ, cắt sang làn bên trái cho đường đỡ vòng, khỏi phải nghiêng xe nhiều.",ok:0},
-  {t:"Vào đến giữa cua, nếu thấy xe ngược chiều thì bóp thật mạnh phanh tay bên phải.",ok:0}
+  {t:"Nhả ga, rà đều cả hai phanh cho chậm lại trước khi vào cua, bật đèn, đi sát bên phải và bấm còi.",ok:1},
+  {t:"Giữ nguyên tốc độ, cắt sang làn bên trái cho đường đỡ vòng, như vậy khỏi phải nghiêng xe nhiều.",ok:0},
+  {t:"Vào đến giữa cua, nếu thấy xe ngược chiều thì bóp thật mạnh phanh tay bên phải cho xe dừng lại.",ok:0}
  ],
  why:"Mặt đường ẩm sương, bóp cứng mỗi phanh trước lúc xe đang nghiêng thì bánh trước trượt ngang ngay, người văng sang làn ngược chiều, nơi xe tải đang lên dốc.",
  law:"Điều 12 Luật Trật tự, an toàn giao thông đường bộ năm 2024: phải giảm tốc độ đến mức không nguy hiểm khi qua đường vòng, đường đèo dốc, nơi tầm nhìn bị hạn chế vì sương mù."
@@ -246,8 +248,8 @@ var SC=[
  ask:"Em đang đi bên phần đường phải. Chiếc ô tô con vừa tấp vào lề cách em mười lăm mét, đèn phanh vừa tắt, cánh cửa bên lái bắt đầu hé ra lòng đường. Em phản xạ thế nào?",
  opts:[
   {t:"Giữ nguyên hai mươi hai cây số một giờ, lách sát qua mép cửa chừng hai gang tay cho khỏi phải giảm ga.",ok:0},
-  {t:"Giảm tốc ngay, bấm còi báo hiệu, liếc gương trái thấy phía sau trống thì nới ra cách thân ô tô hơn một mét.",ok:1},
-  {t:"Ngoặt gấp hẳn sang làn ngược chiều, không cần nhìn gương.",ok:0}
+  {t:"Giảm tốc ngay, bấm còi, liếc gương trái thấy trống thì nới ra cách thân ô tô hơn một mét.",ok:1},
+  {t:"Ngoặt gấp hẳn sang làn ngược chiều cho chắc ăn, không cần nhìn gương vì phía sau chắc không có ai.",ok:0}
  ],
  why:"Cửa ô tô mở hết cỡ chiếm hơn một mét lòng đường chỉ trong một giây, không ai kịp tránh ở cự ly hai gang tay. Nhưng ngoặt gấp mà không nhìn gương thì tránh cửa xe lại đâm vào xe sau.",
  law:"Luật Trật tự, an toàn giao thông đường bộ năm 2024: khi chuyển hướng hoặc tránh chướng ngại vật phải giảm tốc độ, quan sát và bảo đảm an toàn cho xe phía sau."
@@ -258,9 +260,9 @@ var SC=[
  sky:"rain", hazard:"light", speed:23, mirL:"friend", mirR:"wet",
  ask:"Mưa phùn, mặt đường trơn bóng. Còn mười tám mét tới vạch dừng thì đèn xanh chuyển vàng. Bạn đi xe điện bên cạnh một tay cầm điện thoại, hô với sang: Vọt đi kẻo đèn đỏ! Em chọn cách nào?",
  opts:[
-  {t:"Vặn hết ga chạy đua cùng bạn, qua ngã tư trước khi đèn đỏ bật.",ok:0},
-  {t:"Nhắc bạn cất điện thoại, tách ra không đi dàn hàng ngang, nhả ga rà đều hai phanh cho xe dừng êm trước vạch.",ok:1},
-  {t:"Một tay lái, một tay lấy điện thoại ra xem còn kịp giờ vào lớp không.",ok:0}
+  {t:"Vặn hết ga chạy đua cùng bạn, cố qua ngã tư trước khi đèn đỏ bật sáng cho khỏi phải chờ.",ok:0},
+  {t:"Nhắc bạn cất điện thoại, tách ra không đi dàn hàng ngang, rà đều hai phanh dừng trước vạch.",ok:1},
+  {t:"Một tay lái, một tay lấy điện thoại ra xem còn kịp giờ vào lớp hay không rồi quyết sau.",ok:0}
  ],
  why:"Trời mưa, quãng đường phanh của xe điện dài gấp rưỡi đến gấp đôi lúc đường khô. Vượt đèn vàng trên mặt đường trơn là lao thẳng vào dòng xe cắt ngang vừa được đèn xanh.",
  law:"Điều 11 và Điều 33 Luật Trật tự, an toàn giao thông đường bộ năm 2024: gặp đèn vàng phải dừng trước vạch dừng; cấm người lái xe hai bánh dùng tay cầm và sử dụng điện thoại, cấm đi dàn hàng ngang từ ba xe trở lên."
@@ -268,12 +270,12 @@ var SC=[
 {
  img:"A6", diag:[],
  env:"Chạng vạng trên đường làng, xe chưa bật đèn",
- sky:"day", hazard:"", speed:20, mirL:"empty", mirR:"kerb",
+ sky:"day", hazard:"", speed:20, mirL:"moto", mirR:"kerb",
  ask:"Trời vừa sẩm tối. Em mặc áo khoác màu tối, đèn xe chưa bật vì thấy vẫn nhìn rõ đường. Phía trước, một chiếc xe tải đang tới, đèn pha đã bật. Em làm gì?",
  opts:[
-  {t:"Bật đèn xe ngay, dù mắt mình vẫn còn nhìn rõ, đi sát lề phải; có áo sáng màu hay dải phản quang thì khoác ra ngoài.",ok:1},
-  {t:"Chưa cần bật, lúc nào tối hẳn mới bật cho đỡ tốn pin.",ok:0},
-  {t:"Cứ đi sát tim đường cho dễ nhìn, xe tải thấy thì tự tránh.",ok:0}
+  {t:"Bật đèn ngay dù mắt còn nhìn rõ, đi sát lề phải, khoác thêm áo sáng màu nếu có.",ok:1},
+  {t:"Chưa cần bật đèn, lúc nào tối hẳn mới bật cho đỡ tốn pin, đường này mình đi quen rồi.",ok:0},
+  {t:"Cứ đi sát tim đường cho dễ nhìn thấy, xe tải thấy mình thì họ tự tránh sang bên.",ok:0}
  ],
  why:"Đèn xe lúc chạng vạng không phải để em nhìn đường, mà để người khác nhìn thấy em. Mắt tài xế xe tải vừa bị đèn pha ngược chiều làm loá, xe điện lại chạy êm không có tiếng động, nên thứ duy nhất báo cho họ biết có em trên đường là ánh đèn và màu áo.",
  law:"Luật Trật tự, an toàn giao thông đường bộ năm 2024: phải bật đèn chiếu sáng trong thời gian từ 18 giờ hôm trước đến 6 giờ hôm sau, hoặc khi có sương mù, thời tiết xấu làm hạn chế tầm nhìn."
@@ -284,9 +286,9 @@ var SC=[
  sky:"day", hazard:"", speed:0, mirL:"moto", mirR:"kids",
  ask:"Tan học, xe em đã có một bạn ngồi sau. Một bạn nữa chạy tới xin đi nhờ một đoạn vì nhà cùng đường. Em xử lý thế nào?",
  opts:[
-  {t:"Từ chối chở thêm, hẹn bạn đi chuyến sau hoặc đi cùng xe khác, vì xe chỉ được chở một người.",ok:1},
-  {t:"Cho bạn lên, đoạn đường ngắn, đi chậm là được.",ok:0},
-  {t:"Cho bạn đứng gác chân hai bên phía sau, như thế không tính là chở ba.",ok:0}
+  {t:"Từ chối chở thêm, hẹn bạn đi chuyến sau, vì xe chỉ được chở một người.",ok:1},
+  {t:"Cho bạn lên luôn, đoạn đường ngắn mà lại cùng đường, cứ đi chậm là được.",ok:0},
+  {t:"Cho bạn đứng gác chân hai bên phía sau, như thế không tính là chở ba người.",ok:0}
  ],
  why:"Thêm một người là xe nặng thêm, phanh ăn chậm hơn, tay lái chao khi tránh ổ gà. Trên đoạn đường đi chung với xe tải thì một cú chao tay lái là đủ.",
  law:"Luật Trật tự, an toàn giao thông đường bộ năm 2024: người lái xe đạp máy, xe máy điện, xe gắn máy chỉ được chở một người; chở hai người chỉ trong các trường hợp chở người bệnh đi cấp cứu, trẻ em dưới mười bốn tuổi, hoặc áp giải người có hành vi vi phạm pháp luật."
@@ -294,12 +296,12 @@ var SC=[
 {
  img:"A8", diag:[],
  env:"Đường hẹp, xe cứu thương vượt lên từ phía sau",
- sky:"day", hazard:"", speed:22, mirL:"car", mirR:"cliff",
+ sky:"day", hazard:"", speed:22, mirL:"amb", mirR:"kerb",
  ask:"Đang đi trên đoạn đường hẹp ven đồi, em nghe còi hú và thấy xe cứu thương bật đèn ưu tiên đang vượt lên từ phía sau bên trái. Em làm gì?",
  opts:[
-  {t:"Giảm tốc từ từ, ra tín hiệu rồi tấp sát vào lề bên phải và dừng hẳn, nhường đường cho xe cứu thương đi qua.",ok:1},
-  {t:"Phanh gấp dừng ngay giữa đường để xe cứu thương tự vòng mà tránh.",ok:0},
-  {t:"Tăng tốc chạy lên phía trước, tìm chỗ rộng rồi mới tránh.",ok:0}
+  {t:"Giảm tốc từ từ, ra tín hiệu rồi tấp sát lề phải và dừng hẳn cho xe đi qua.",ok:1},
+  {t:"Phanh gấp dừng ngay giữa đường để xe cứu thương tự vòng sang bên mà tránh mình.",ok:0},
+  {t:"Tăng tốc chạy lên phía trước, tìm chỗ đường rộng hơn rồi mới tránh vào.",ok:0}
  ],
  why:"Dừng gấp giữa đường biến em thành chướng ngại ngay trước mũi một chiếc xe đang chạy nhanh. Còn chạy lên trước xe ưu tiên là kéo dài thời gian nó bị cản, mà xe cứu thương chậm một phút có khi là một mạng người.",
  law:"Luật Trật tự, an toàn giao thông đường bộ năm 2024: khi có xe ưu tiên phát tín hiệu, người tham gia giao thông phải nhanh chóng giảm tốc độ, tránh hoặc dừng sát lề đường bên phải để nhường đường, không được gây cản trở."
@@ -538,7 +540,13 @@ function mirrorBox(x,y,w,h,side,kind){
    cx.fillStyle="#f0cba0";cx.beginPath();cx.arc(kx,y+h*0.6-3,4,0,6.3);cx.fill();
   }
  } else if(kind=="fog"){
-  cx.fillStyle="rgba(228,233,238,.55)";cx.fillRect(x,y,w,h);
+  var fg=cx.createLinearGradient(x,y,x,y+h);
+  fg.addColorStop(0,"rgba(232,237,242,.78)");fg.addColorStop(1,"rgba(210,219,228,.42)");
+  cx.fillStyle=fg;cx.fillRect(x,y,w,h);
+  var ha=0.18+0.14*Math.sin(T*1.6);
+  cx.fillStyle="rgba(246,232,180,"+ha+")";
+  cx.beginPath();cx.arc(x+w*0.44,y+h*0.52,9,0,6.3);cx.fill();
+  cx.beginPath();cx.arc(x+w*0.58,y+h*0.52,9,0,6.3);cx.fill();
  } else if(kind=="cliff"){
   cx.fillStyle="#6b5636";cx.beginPath();cx.moveTo(x+w,y+h*0.25);cx.lineTo(x+w,y+h);cx.lineTo(x+w*0.35,y+h);cx.closePath();cx.fill();
  } else if(kind=="friend"){
@@ -546,6 +554,29 @@ function mirrorBox(x,y,w,h,side,kind){
   cx.fillStyle="#2a3140";cx.fillRect(fx-7,y+h*0.55,14,12);
   cx.fillStyle="#e8e2cf";cx.beginPath();cx.arc(fx,y+h*0.55-4,5,0,6.3);cx.fill();
   cx.fillStyle="#7fd3ff";cx.fillRect(fx+7,y+h*0.56,4,6);
+ } else if(kind=="kerb"){
+  cx.fillStyle="#5c6a4a";cx.beginPath();
+  cx.moveTo(x+w*0.62,y+h*0.42);cx.lineTo(x+w,y+h*0.42);cx.lineTo(x+w,y+h);cx.lineTo(x+w*0.3,y+h);cx.closePath();cx.fill();
+  cx.strokeStyle="#e8eef5";cx.lineWidth=2.5;cx.beginPath();
+  cx.moveTo(x+w*0.62,y+h*0.42);cx.lineTo(x+w*0.3,y+h);cx.stroke();
+  var py=y+h*0.46+((T*34)%(h*0.5));
+  var pw=1.6+(py-y-h*0.42)*0.055;
+  cx.fillStyle="#eef2f6";cx.fillRect(x+w*0.70+(py-y-h*0.42)*0.18,py,pw,pw*4);
+  cx.fillStyle="#d8402f";cx.fillRect(x+w*0.70+(py-y-h*0.42)*0.18,py,pw,pw*1.2);
+ } else if(kind=="amb"){
+  var sa=0.55+g*0.55, ax=x+w*0.5, ay=y+h*0.48+h*0.3*g;
+  cx.fillStyle="#f2f5f8";cx.fillRect(ax-15*sa,ay,30*sa,17*sa);
+  cx.fillStyle="#d8402f";cx.fillRect(ax-15*sa,ay+8*sa,30*sa,4*sa);
+  cx.fillStyle="#f6e8b4";cx.fillRect(ax-13*sa,ay+13*sa,5*sa,3*sa);cx.fillRect(ax+8*sa,ay+13*sa,5*sa,3*sa);
+  var bl=(T*5)%1<0.5;
+  cx.fillStyle=bl?"#3f9bff":"#d8402f";cx.fillRect(ax-7*sa,ay-4*sa,14*sa,4*sa);
+  cx.fillStyle=bl?"rgba(63,155,255,.33)":"rgba(216,64,47,.33)";
+  cx.beginPath();cx.arc(ax,ay-2*sa,15*sa,0,6.3);cx.fill();
+ } else if(kind=="empty"){
+  cx.strokeStyle="rgba(150,166,186,.5)";cx.lineWidth=1.5;
+  cx.beginPath();cx.moveTo(x+4,y+h*0.42);cx.lineTo(x+w-4,y+h*0.42);cx.stroke();
+  cx.strokeStyle="rgba(226,232,240,.45)";cx.lineWidth=2;cx.setLineDash([5,7]);
+  cx.beginPath();cx.moveTo(x+w*0.5,y+h*0.44);cx.lineTo(x+w*0.5,y+h);cx.stroke();cx.setLineDash([]);
  } else if(kind=="wet"){
   var gg=cx.createLinearGradient(x,y+h*0.4,x,y+h);
   gg.addColorStop(0,"rgba(160,195,235,.5)");gg.addColorStop(1,"rgba(160,195,235,0)");
